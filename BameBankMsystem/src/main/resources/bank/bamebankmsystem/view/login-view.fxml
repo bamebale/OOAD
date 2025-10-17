@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="bank.bamebankmsystem.controller.LoginController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+    </padding>
+
+    <Label text="BameBank Management System" styleClass="title">
+        <font>
+            <Font name="System Bold" size="24.0"/>
+        </font>
+    </Label>
+
+    <VBox alignment="CENTER" spacing="10.0" styleClass="login-form">
+        <Label text="Login" styleClass="subtitle">
+            <font>
+                <Font name="System Bold" size="16.0"/>
+            </font>
+        </Label>
+
+        <GridPane alignment="CENTER" hgap="10.0" vgap="10.0">
+            <columnConstraints>
+                <ColumnConstraints minWidth="100.0" prefWidth="100.0"/>
+                <ColumnConstraints minWidth="200.0" prefWidth="200.0"/>
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints/>
+                <RowConstraints/>
+                <RowConstraints/>
+            </rowConstraints>
+
+            <Label text="Username:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <TextField fx:id="usernameField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+            <Label text="Password:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <PasswordField fx:id="passwordField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+            <Button text="Login" onAction="#onLogin" GridPane.columnIndex="1" GridPane.rowIndex="2" 
+                    style="-fx-background-color: #4682B4; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        </GridPane>
+
+        <Label fx:id="messageLabel" text="" styleClass="message"/>
+    </VBox>
+
+</VBox>

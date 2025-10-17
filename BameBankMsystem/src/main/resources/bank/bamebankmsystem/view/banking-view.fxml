@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="bank.bamebankmsystem.controller.BankingController">
+    <padding>
+        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
+    </padding>
+
+    <!-- Top Panel - Add Customer -->
+    <top>
+        <VBox spacing="10.0" style="-fx-background-color: #E8F4F8; -fx-border-color: #B0BEC5; -fx-border-width: 1; -fx-padding: 10;">
+            <Label text="Add New Customer" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+            <GridPane hgap="10.0" vgap="10.0">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="80.0" prefWidth="80.0"/>
+                    <ColumnConstraints minWidth="150.0" prefWidth="150.0"/>
+                    <ColumnConstraints minWidth="80.0" prefWidth="80.0"/>
+                    <ColumnConstraints minWidth="150.0" prefWidth="150.0"/>
+                </columnConstraints>
+                <rowConstraints>
+                    <RowConstraints/>
+                    <RowConstraints/>
+                    <RowConstraints/>
+                </rowConstraints>
+
+                <Label text="First Name:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="firstNameField" promptText="Enter first name" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                <Label text="Surname:" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                <TextField fx:id="surnameField" promptText="Enter surname" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+                <Label text="Address:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="addressField" promptText="Enter address" prefColumnCount="30" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.rowIndex="1"/>
+
+                <CheckBox fx:id="companyCheckBox" text="Company Customer" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <Button text="Add Customer" onAction="#addCustomer" GridPane.columnIndex="3" GridPane.rowIndex="2" 
+                        style="-fx-background-color: #4682B4; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            </GridPane>
+        </VBox>
+    </top>
+
+    <!-- Center Panel - Split View -->
+    <center>
+        <SplitPane dividerPositions="0.35">
+            <!-- Left Panel - Customers -->
+            <VBox spacing="10.0" style="-fx-padding: 10;">
+                <Label text="Customers" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                <ListView fx:id="customerListView" VBox.vgrow="ALWAYS"/>
+            </VBox>
+
+            <!-- Right Panel - Accounts -->
+            <VBox spacing="10.0" style="-fx-padding: 10;">
+                <Label text="Accounts" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                <TableView fx:id="accountTableView" VBox.vgrow="ALWAYS"/>
+
+                <!-- Open Account Section -->
+                <VBox spacing="5.0" style="-fx-background-color: #E3F2FD; -fx-border-color: #90CAF9; -fx-border-width: 1; -fx-padding: 10;">
+                    <Label text="Open New Account" style="-fx-font-weight: bold;"/>
+                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                        <Label text="Type:"/>
+                        <ComboBox fx:id="accountTypeCombo" prefWidth="100.0"/>
+                        <Label text="Balance:"/>
+                        <TextField fx:id="initialBalanceField" prefColumnCount="8"/>
+                        <Button text="Open Account" onAction="#openAccount" 
+                                style="-fx-background-color: #3CB371; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Transactions Section -->
+                <VBox spacing="5.0" style="-fx-background-color: #FFF3E0; -fx-border-color: #FFB74D; -fx-border-width: 1; -fx-padding: 10;">
+                    <Label text="Transactions" style="-fx-font-weight: bold;"/>
+                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                        <Label text="Amount:"/>
+                        <TextField fx:id="transactionAmountField" prefColumnCount="8"/>
+                        <Button text="Deposit" onAction="#deposit" 
+                                style="-fx-background-color: #228B22; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                        <Button text="Withdraw" onAction="#withdraw" 
+                                style="-fx-background-color: #DC143C; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                        <Button text="Apply Interest" onAction="#applyInterest" 
+                                style="-fx-background-color: #FFA500; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </SplitPane>
+    </center>
+
+    <!-- Bottom Panel - Status -->
+    <bottom>
+        <HBox style="-fx-background-color: #E8F4F8; -fx-padding: 5;">
+            <Label fx:id="statusLabel" text="Ready"/>
+        </HBox>
+    </bottom>
+</BorderPane>
